@@ -1,0 +1,91 @@
+/* Base Reset */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f2f2f2;
+}
+
+/* Wrapper */
+.student-profile {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Left: Fixed Profile Section */
+.profile-left {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 100vh;
+  background: linear-gradient(145deg, #b08a5d, #2575fc);
+  color: #fff;
+  text-align: center;
+  padding: 90px 20px;
+  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.2);
+}
+
+.profile-left img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  margin-bottom: 20px;
+}
+
+.profile-left h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.profile-left .tag {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 5px 15px;
+  border-radius: 20px;
+  margin: 5px;
+  font-size: 14px;
+  display: inline-block;
+}
+
+/* Right: Scrollable Details Section */
+.profile-right {
+  margin-left: 340px;
+  padding: 40px;
+  overflow-y: auto;
+  width: calc(100% - 340px);
+  background: #fefefe;
+}
+
+/* Section Styling */
+.section {
+  margin-bottom: 30px;
+  background: #ffffff;
+  padding: 20px;
+  border-left: 5px solid #6a11cb;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.section h3 {
+  margin-top: 0;
+  color: #333;
+  font-size: 20px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 8px;
+}
+
+.section p {
+  margin: 6px 0;
+  font-size: 16px;
+  color: #444;
+}
+
+.section p strong {
+  color: #222;
+}

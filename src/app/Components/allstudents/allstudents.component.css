@@ -1,0 +1,238 @@
+.table-container {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 60px auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.styled-table {
+  border-collapse: collapse;
+  margin: 0 auto;
+  font-size: 1rem;
+  min-width: 700px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+  width: 100%;
+  background: white;
+}
+
+.styled-table thead tr {
+  background: linear-gradient(90deg, #007bff, #00d4ff);
+  color: #ffffff;
+  text-align: left;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.styled-table tbody tr {
+  border-bottom: 1px solid #dddddd;
+  transition: background-color 0.3s ease;
+}
+
+.styled-table tbody tr:hover {
+  background-color: #f1f9ff;
+}
+
+.styled-table tbody tr.active-row {
+  background-color: #f9faff;
+}
+
+.styled-table th,
+.styled-table td {
+  padding: 12px 20px;
+  vertical-align: middle;
+}
+
+/* Avatar image styling */
+.avatar-img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #007bff;
+}
+
+/* Buttons */
+.btn-edit,
+.btn-delete {
+  padding: 6px 12px;
+  margin-right: 6px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background-color 0.3s ease;
+}
+
+.btn-edit {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-edit:hover {
+  background-color: #218838;
+}
+
+.btn-delete {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #c0392b;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .styled-table {
+    min-width: 600px;
+  }
+}
+
+@media (max-width: 480px) {
+  .styled-table {
+    min-width: 400px;
+  }
+}
+/* delete button */
+/* From Uiverse.io by vinodjangid07 */ 
+.bin-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background-color: rgb(255, 95, 95);
+  cursor: pointer;
+  border: 2px solid rgb(255, 201, 201);
+  transition-duration: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.bin-bottom {
+  width: 15px;
+  z-index: 2;
+}
+.bin-top {
+  width: 17px;
+  transform-origin: right;
+  transition-duration: 0.3s;
+  z-index: 2;
+}
+.bin-button:hover .bin-top {
+  transform: rotate(45deg);
+}
+.bin-button:hover {
+  background-color: rgb(255, 0, 0);
+}
+.bin-button:active {
+  transform: scale(0.9);
+}
+.garbage {
+  position: absolute;
+  width: 14px;
+  height: auto;
+  z-index: 1;
+  opacity: 0;
+  transition: all 0.3s;
+}
+.bin-button:hover .garbage {
+  animation: throw 0.4s linear;
+}
+@keyframes throw {
+  from {
+    transform: translate(-400%, -700%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(0%, 0%);
+    opacity: 1;
+  }
+}
+
+/* view button */
+
+
+/* Edite button */
+
+/* pagenaction */
+
+/* search code sorting code */
+/* Container for both search and sort bars */
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0f8ff;
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Search Bar Styling */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: #333;
+}
+
+.search-bar input[type="text"] {
+  padding: 8px 14px;
+  border: 1px solid #d0d0d0;
+  border-radius: 5px;
+  font-size: 0.95rem;
+  min-width: 240px;
+  transition: 0.3s;
+}
+
+.search-bar input[type="text"]:focus {
+  outline: none;
+  border-color: #4facfe;
+  box-shadow: 0 0 4px #4facfe;
+}
+
+/* Sorting Bar Styling */
+.sorting-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.sorting-bar select {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid #aaa;
+  background-color: #e0f7fa;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.sorting-bar select:focus {
+  border-color: #00bcd4;
+  box-shadow: 0 0 4px #00bcd4;
+  outline: none;
+}
+
+.sorting-bar button {
+  padding: 6px 14px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.sorting-bar button:hover {
+  background-color: #388e3c;
+}

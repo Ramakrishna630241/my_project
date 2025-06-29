@@ -1,0 +1,263 @@
+<div class="form-card">
+  <div class="two-button">
+      <h2 class="form-title" *ngIf="!id">Create Student Details  </h2>
+      <h2 class="form-title"  *ngIf="id">Update Student Details</h2>
+
+      <button (click)="back()" type="button" class="btn-close" aria-label="Close"></button>
+
+  </div>
+  <form [formGroup]="studentform" (ngSubmit)="submit()" class="student-form">
+
+    <!-- Personal Info -->
+    <fieldset>
+      <legend><i class="bi bi-info-circle"></i> Personal Information</legend>
+      <div class="form-row">
+        <div class="form-col">
+          <label for="name">First Name</label>
+          <input id="name" type="text" placeholder="Enter Your Name" required formControlName="name" />
+          <div *ngIf="studentform.get('name')?.touched && studentform.get('name')?.invalid">
+            <p *ngIf="studentform.get('name')?.errors?.['required']">Name: Should Requierd...</p>
+            <p *ngIf="studentform.get('name')?.errors?.['minlength']">Name: Should be at least 3 characters...</p>
+            <p *ngIf="studentform.get('name')?.errors?.['maxlength']">Name: Should not exceed 20 characters...</p>
+          </div>
+        </div>
+        <div class="form-col">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="abcd@gmail.com" required formControlName="email" />
+               <div *ngIf="studentform.get('email')?.touched && studentform.get('email')?.invalid">
+            <p *ngIf="studentform.get('email')?.errors?.['required']">Email: Should Requierd...</p>
+            <p *ngIf="studentform.get('email')?.errors?.['minlength']">Email: Should be at least 20 characters...</p>
+            <p *ngIf="studentform.get('email')?.errors?.['maxlength']">Name: Should not exceed 35 characters...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <label for="batch">Batch</label>
+          <input id="batch" type="date" required formControlName="batch" />
+          <div *ngIf="studentform.get('batch')?.touched && studentform.get('batch')?.invalid">
+            <p *ngIf="studentform.get('batch')?.errors?.['required']">Batch: Should Requierd...</p>
+
+          </div>
+        </div>
+        <div class="form-col">
+          <label for="mobile">Phone</label>
+          <input id="mobile" type="number" placeholder="+91 0000000000" required formControlName="mobile" />
+           <div *ngIf="studentform.get('mobile')?.touched && studentform.get('mobile')?.invalid">
+            <p *ngIf="studentform.get('mobile')?.errors?.['required']">Number Should Requierd...</p>
+            <p *ngIf="studentform.get('mobile')?.errors?.['min']">Number: Should be at  10 characters...</p>
+            <p *ngIf="studentform.get('mobile')?.errors?.['max']">Number:Should not exceed 11 characters...</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <label for="gender">Gender</label>
+          <select id="gender" required formControlName="gender">
+            
+            <option value="" disabled selected>Select Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+
+          </select>
+<div *ngIf="studentform.get('gender')?.touched && studentform.get('gender')?.invalid" >
+              <p *ngIf="studentform.get('gender')?.errors?.['required']">Gender: Should Requierd...</p>
+            </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Education Section -->
+    <fieldset>
+      <legend>🏘️ Education</legend>
+      <button type="button" class="btn-add" (click)="addEducation()">+ Add Education</button>
+
+      <div formArrayName="education" class="education-list">
+        <div
+          *ngFor="let edu of educationdetails.controls; let i = index"
+          [formGroupName]="i"
+          class="education-item" >
+        <div class=>
+          <input type="text"placeholder="Qualification (e.g. B.Tech)"formControlName="qualification"required width="10vw"/>
+          <div *ngIf="edu.get('qualification')?.touched && edu.get('qualification')?.invalid">
+            <p *ngIf="edu.get('qualification')?.errors?.['required']">Qualification: Should Requierd...</p>
+            <p *ngIf="edu.get('qualification')?.errors?.['minlength']">Qualification: Should be at  3 characters...</p>
+            <p *ngIf="edu.get('qualification')?.errors?.['maxlength']">Qualification: Should not exceed 12 characters...</p>
+          </div>
+        </div> 
+          <div><input type="number"placeholder="Year (e.g. 2023)"formControlName="year"required/>
+          <div *ngIf="edu.get('year')?.touched && edu.get('year')?.invalid">
+            <p *ngIf="edu.get('year')?.errors?.['required']">year: Should Requierd...</p>
+            <!-- <p
+             *ngIf="edu.get('year')?.errors?.['min']">year: Should be at least 4 characters...</p>
+            <p *ngIf="edu.get('year')?.errors?.['max']">year: Should not exceed 4 characters...</p> -->
+          </div></div> 
+          <div>
+          <input type="number"placeholder="Percentage (e.g. 85)"formControlName="percentage"required/>
+          <div *ngIf="edu.get('percentage')?.touched && edu.get('percentage')?.invalid">
+            <p *ngIf="edu.get('percentage')?.errors?.['required']">percentage: Should Requierd...</p>
+            <!-- <p *ngIf="edu.get('percentage')?.errors?.['min']">percentage: Should be at least 2 characters...</p>
+            <p *ngIf="edu.get('percentage')?.errors?.['max']">percentage: Should not exceed 3 characters...</p> -->
+          </div>
+
+          </div>
+
+          <button type="button" class="btn-delete" (click)="delete(i)">×</button>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Address -->
+    <fieldset formGroupName="address">
+      <legend>   <i class="bi bi-geo-alt-fill text-danger me-2"></i> Address</legend>
+      <div class="form-row">
+        <div class="form-col">
+          <label for="city">City</label>
+          <input id="city" type="text" placeholder="City" formControlName="city" required />
+                   <div *ngIf="studentform.get('address.city')?.touched && studentform.get('address.city')?.invalid">
+            <p *ngIf="studentform.get('address.city')?.errors?.['required']">city: Should Requierd...</p>
+            <p *ngIf="studentform.get('address.city')?.errors?.['minlength']">city: Should be at least 3 characters...</p>
+            <p *ngIf="studentform.get('address.city')?.errors?.['maxlength']">city: Should not exceed 20 characters...</p>
+          </div>
+        </div>
+        <div class="form-col">
+          <label for="mandal">Mandal</label>
+          <input id="mandal" type="text" placeholder="Mandal" formControlName="mandal" required />
+            <div *ngIf="studentform.get('address.mandal')?.touched && studentform.get('address.mandal')?.invalid">
+            <p *ngIf="studentform.get('address.mandal')?.errors?.['required']">mandal: Should Requierd...</p>
+            <p *ngIf="studentform.get('address.mandal')?.errors?.['minlength']">mandal: Should be at least 3 characters...</p>
+            <p *ngIf="studentform.get('address.mandal')?.errors?.['maxlength']">mandal: Should not exceed 12 characters...</p>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-col">
+          <label for="district">District</label>
+          <input id="district" type="text" placeholder="District" formControlName="district" required />
+             <div *ngIf="studentform.get('address.district')?.touched && studentform.get('address.district')?.invalid">
+            <p *ngIf="studentform.get('address.district')?.errors?.['required']">district: Should Requierd...</p>
+            <p *ngIf="studentform.get('address.district')?.errors?.['minlength']">district: Should be at least 3 characters...</p>
+            <p *ngIf="studentform.get('address.district')?.errors?.['maxlength']">district: Should not exceed 12 characters...</p>
+          </div>
+        </div>
+        <div class="form-col">
+          <label for="state">State</label>
+          <input id="state" type="text" placeholder="State" formControlName="state" required />
+              <div *ngIf="studentform.get('address.state')?.touched && studentform.get('address.state')?.invalid">
+            <p *ngIf="studentform.get('address.state')?.errors?.['required']">state: Should Requierd...</p>
+            <p *ngIf="studentform.get('address.state')?.errors?.['minlength']">state: Should be at least 3 characters...</p>
+            <p *ngIf="studentform.get('address.state')?.errors?.['maxlength']">state: Should not exceed 10 characters...</p>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-col">
+          <label for="pincode">Pincode</label>
+          <input
+            id="pincode"type="number"placeholder="Pincode (e.g. 500001)"formControlName="pincode"required/>
+              <div *ngIf="studentform.get('address.pincode')?.touched && studentform.get('address.pincode')?.invalid">
+            <p *ngIf="studentform.get('address.pincode')?.errors?.['required']">Pincode: Should Requierd...</p>
+            <p *ngIf="studentform.get('address.pincode')?.errors?.['min']">Pincode: Should be at  5 characters...</p>
+            <p *ngIf="studentform.get('address.pincode')?.errors?.['max']">Pincode: Should not exceed 6 characters...</p>
+          </div>
+        </div>
+      </div>
+    </fieldset>
+
+    <!-- Company Details -->
+    <fieldset>
+      <legend>   <i class="bi bi-card-text text-primary me-2"></i>  Company Details</legend>
+      <div formArrayName="company">
+      <div class="form-row">
+        <div class="form-col">
+          <label for="companyName">Company Name</label>
+          <input id="companyName" type="text" placeholder="Company Name" required formControlName="name" />
+                <div *ngIf="studentform.get('company.name')?.touched && studentform.get('company.name')?.invalid">
+            <p *ngIf="studentform.get('company.name')?.errors?.['required']">Name: Should Requierd...</p>
+            <p *ngIf="studentform.get('company.name')?.errors?.['minlength']">Name: Should be at least 12 characters...</p>
+            <p *ngIf="studentform.get('company.name')?.errors?.['maxlength']">Name: Should not exceed 20 characters...</p>
+          </div>
+        </div>
+        <div class="form-col">
+          <label for="location">Location</label>
+          <input id="location" type="text" placeholder="Company Location" required formControlName="location" />
+                 <div *ngIf="studentform.get('company.location')?.touched && studentform.get('company.location')?.invalid">
+            <p *ngIf="studentform.get('company.location')?.errors?.['required']">location: Should Requierd...</p>
+            <p *ngIf="studentform.get('company.location')?.errors?.['minlength']">location: Should be at least 8 characters...</p>
+            <p *ngIf="studentform.get('company.location')?.errors?.['maxlength']">location: Should not exceed 15 characters...</p>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-col">
+          <label for="package">Package</label>
+          <input id="package" type="number" placeholder="e.g. 6.5 LPA" required  formControlName="package" />
+                    <div *ngIf="studentform.get('company.package')?.touched && studentform.get('company.package')?.invalid">
+            <p *ngIf="studentform.get('company.package')?.errors?.['required']">package: Should Requierd...</p>
+            <!-- <p *ngIf="studentform.get('company.package')?.errors?.['min']">package: Should be at least 8 characters...</p>
+            <p *ngIf="studentform.get('company.package')?.errors?.['max']">package: Should not exceed 15 characters...</p> -->
+          </div>
+        </div>
+        <div class="form-col">
+          <label for="offerDate">Offer Date</label>
+          <input id="offerDate" type="date" required formControlName="offerDate" />
+           <div *ngIf="studentform.get('company.offerDate')?.touched && studentform.get('company.offerDate')?.invalid">
+            <p *ngIf="studentform.get('company.offerDate')?.errors?.['required']">offerDate: Should Requierd...</p>
+
+          </div>
+        </div>
+      </div>
+      </div>
+    </fieldset>
+    
+      <!-- dymnamicic sours type -->
+
+    <fieldset>
+      <div >
+        <label for="">SoursType:</label><br>
+      
+        <input type="radio" name="soursType" value="direct" formControlName="soursType">
+    <label for="">Direct </label>&nbsp;
+        <input type="radio" name="soursType" value="referral" formControlName="soursType">
+        <label for="">Referral</label>
+        <div *ngIf="studentform.get('soursType')?.touched && studentform.get('soursType')?.invalid">
+            <p *ngIf="studentform.get('soursType')?.errors?.['required']">SourceType: should required..</p>
+
+          </div>
+
+
+        <div *ngIf="studentform.get('soursType')?.value== 'direct'">
+          <input type="text" placeholder="Souce from" formControlName="sourceform" >
+
+          <div *ngIf="studentform.get('sourceform')?.touched && studentform.get('sourceform')?.invalid">
+            <p *ngIf="studentform.get('sourceform')?.errors?.['required']">sourceform: should not required..</p>
+
+          </div>
+
+        </div>
+        <div *ngIf="studentform.get('soursType')?.value=='referral'">
+          <input type="text" placeholder="referral from" formControlName="referralname">
+           <div *ngIf="studentform.get('referralname')?.touched && studentform.get('referralname')?.invalid">
+            <p *ngIf="studentform.get('referralname')?.errors?.['required']">referralname: should required..</p>
+
+          </div>
+          
+          
+        </div>
+
+      </div>
+
+
+
+
+
+
+
+    </fieldset>
+
+    <!-- Submit -->
+    <button type="submit" class="button-name"  role="button">{{id?"Update":"Create"}}</button>
+  </form>
+</div>

@@ -1,0 +1,49 @@
+<div class="student-profile" *ngIf="studentdetails">
+  <div class="profile-left">
+    <img [src]="studentdetails.avatar" />
+    <h2>{{ studentdetails.name }}</h2>
+    <p class="tag">{{ studentdetails.gender | titlecase }}</p>
+  </div>
+
+  <div class="profile-right">
+    <div class="section">
+      <h3>📧 Contact Information</h3>
+      <p><strong>Email:</strong> {{ studentdetails.email }}</p>
+      <p><strong>Mobile:</strong> {{ studentdetails.mobile }}</p>
+      <p><strong>DOB:</strong> {{ studentdetails.dob || 'N/A' }}</p>
+    </div>
+
+    <div class="section">
+      <h3>🏠 Address</h3>
+      <p><strong>City:</strong> {{ studentdetails.address?.city }}</p>
+      <p><strong>Mandal:</strong> {{ studentdetails.address?.mandal }}</p>
+      <p><strong>District:</strong> {{ studentdetails.address?.district }}</p>
+      <p><strong>State:</strong> {{ studentdetails.address?.state }}</p>
+      <p><strong>Pincode:</strong> {{ studentdetails.address?.pincode }}</p>
+    </div>
+
+    <div class="section">
+      <h3>🏢 Company Info</h3>
+      <p><strong>Name:</strong> {{ studentdetails.company?.name }}</p>
+      <p><strong>Location:</strong> {{ studentdetails.company?.location }}</p>
+      <p><strong>Package:</strong> ₹{{ studentdetails.company?.package | lPA }}</p>
+      <p><strong>Offer Date:</strong> {{ studentdetails.company?.offerDate }}</p>
+    </div>
+
+    <div class="section" *ngFor="let course of studentdetails.education">
+      <h3>📚 Education</h3>
+      <p><strong>Qualification:</strong> {{course.qualification}}</p>
+      <p><strong>Year:</strong> {{ course.year}}</p>
+      <p><strong>Percentage:</strong> {{ course.percentage  |percentage}}</p>
+    </div>
+
+     <div class="section">
+      <h3>📚 Other Details</h3>
+      <p><strong>Batch:</strong> {{ studentdetails.batch }}</p>
+      <p><strong>Referral:</strong> {{ studentdetails.referalName || studentdetails.referralName || 'N/A' }}</p>
+      <p><strong>Source From:</strong> {{ studentdetails.sourceFrom }}</p>
+    </div>
+  </div>
+
+  
+</div>

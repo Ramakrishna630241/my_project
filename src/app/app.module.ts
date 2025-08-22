@@ -16,6 +16,7 @@ import { PercentagePipe } from './percentage.pipe';
 import { LPAPipe } from './lpa.pipe';
 import { ErrorComponent } from './Components/error/error.component';
 import { HomeComponent } from './Components/home/home.component';
+import { RegisterComponent } from './register/register.component';
 
 @NgModule({
   declarations: [
@@ -29,6 +30,7 @@ import { HomeComponent } from './Components/home/home.component';
     LPAPipe,
     ErrorComponent,
     HomeComponent,
+    RegisterComponent,
     
   ],
   imports: [

@@ -17,6 +17,7 @@ import { LPAPipe } from './lpa.pipe';
 import { ErrorComponent } from './Components/error/error.component';
 import { HomeComponent } from './Components/home/home.component';
 import { RegisterComponent } from './register/register.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
 
 @NgModule({
   declarations: [
@@ -31,6 +32,7 @@ import { RegisterComponent } from './register/register.component';
     ErrorComponent,
     HomeComponent,
     RegisterComponent,
+    DashboardComponent,
     
   ],
   imports: [
